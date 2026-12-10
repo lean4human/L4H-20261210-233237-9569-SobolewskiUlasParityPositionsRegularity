@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At zero and one Lean returns one. In the recursive branch positivity of the earlier values ensures the minimum used for termination is inactive.",
+      "clause": "recurrence",
+      "conclusion": "The natural-index restriction of the source sequence agrees with the auxiliary h. Recursion only calls h at earlier indices.",
+      "definitions": "The Lean auxiliary h uses the two initial equations and the source nested sum at a natural input of the form n plus two.",
+      "dependencies": "Section 1, page 3, gives the integer argument convention. Section 3, pages 4 and 5, fixes the parameter choice and the initial terms.",
+      "hypotheses": "The paper gives value one also at negative indices. Lean natural subtraction sends all negative arguments to zero, where the value is one.",
+      "nonvacuity": "The base values are positive and each recursive value is the sum of positive earlier values. This gives an actual total recurrence.",
+      "quantifiers": "The source recurrence is fixed at parameters one and one. Its values on all positive recursive inputs are determined by their earlier inputs.",
+      "scope_and_credit": "The recurrence belongs to Sobolewski and Ulas's 2022 preprint. The audit concerns the one-one specialization used in Question 7.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The initial positions are included. In particular the value at position zero is one, so zero belongs to the odd class.",
+      "clause": "parity",
+      "conclusion": "The remainder is used as the membership test for each class of occurrence positions that the target enumerates.",
+      "definitions": "Natural remainder by two sends the positive value of h to zero or one, giving exactly the source sequence r.",
+      "dependencies": "The paragraph before Theorem 3.8 on page 8 defines the remainder sequence. The Lean let binding implements that definition.",
+      "hypotheses": "The recurrence is the fixed one-one sequence. The modulus is two throughout the parity definition.",
+      "nonvacuity": "The parity function is total on the natural numbers and has two admissible outputs.",
+      "quantifiers": "Every nonnegative position has a parity value. The source and Lean both use the entire natural index domain, beginning at zero.",
+      "scope_and_credit": "This is Sobolewski and Ulas's remainder sequence used in Question 7.5. Theorem 3.8 proves automaticity of the values.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Position zero is a legitimate member of the odd class. The zeroth term in either class means its least position.",
+      "clause": "increasing-enumeration",
+      "conclusion": "This gives the sequence of positions used in Question 7.5 and consequently the sequence input to the regularity test.",
+      "definitions": "Nat.nth selects the positions satisfying the remainder equality in increasing order, starting with index zero.",
+      "dependencies": "Question 7.5 on page 16 gives the ordering and the nonnegative positions. Theorem 3.1 supplies the existence of arbitrary ranks.",
+      "hypotheses": "The enumerated set is the full set of positions at the chosen parity. Its infinitude follows from the source odd-index identity.",
+      "nonvacuity": "Both occurrence sets are infinite, so every enumeration index has an actual matching position.",
+      "quantifiers": "For each of the two parity values, the enumeration is indexed by every natural number. Each enumerated position is itself nonnegative.",
+      "scope_and_credit": "The entire two-class enumeration is part of the question posed by Sobolewski and Ulas. It follows the paper's zero-based convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Taking the parameter zero gives position one of odd parity and position three of even parity, and increasing the parameter produces distinct positions.",
+      "clause": "infinite-occurrence-sets",
+      "conclusion": "Each parity class admits an increasing enumeration at all natural numbers, which validates the use of Nat.nth in both branches.",
+      "definitions": "The remainder at four times a nonnegative parameter plus one is one. The remainder at four times that parameter plus three is zero.",
+      "dependencies": "Theorem 3.1 on page 5 gives the odd-index identity. Reduction modulo two gives the two progressions displayed in the frozen README.",
+      "hypotheses": "These are consequences of the fixed recurrence and Theorem 3.1. The Lean target uses the enumeration without assuming an extra infinitude hypothesis.",
+      "nonvacuity": "Infinitely many distinct positions in each class ensure that the enumeration does not reach a default value after a final occurrence.",
+      "quantifiers": "Theorem 3.1 applies at every nonnegative parameter. The two progressions separately witness arbitrarily large positions in each residue class.",
+      "scope_and_credit": "This supporting fact was proved in the original paper. The separate question asks for regularity of the completed enumerations.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero permits offset zero alone and includes the original sequence. For all exponents the strict offset upper bound is retained.",
+      "clause": "kernel",
+      "conclusion": "The displayed formula and the Lean set of integer-valued functions describe the same family of subsequences.",
+      "definitions": "The paper's offset b is the Lean variable a. The subsequence uses the argument given by the base power times n plus that offset.",
+      "dependencies": "Section 2 on page 4 supplies the kernel formula. Lean uses natural exponents and natural offsets to express the paper's nonnegative bounds.",
+      "hypotheses": "The base is an integer at least two and all sequence indices are natural. The integer cast changes the value domain for the span.",
+      "nonvacuity": "There is always a kernel member at exponent and offset zero, for every admissible base and parity branch.",
+      "quantifiers": "Once a base is chosen, each kernel subsequence is specified by a natural exponent and an offset smaller than the corresponding power.",
+      "scope_and_credit": "The kernel is the standard notion cited in Section 2 and used by Sobolewski and Ulas in their original question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Exponent zero includes the full enumerating sequence. No finite sample or positive-index cutoff enters the generation test.",
+      "clause": "finite-generation",
+      "conclusion": "The result sought is finite generation of the kernel span, exactly the regularity condition of the paper.",
+      "definitions": "Submodule.span over the integers forms the integer module generated by the kernel. The FG property asserts finite generation of that submodule.",
+      "dependencies": "Section 2 on page 4 defines regularity by finite generation over the integers. Mathlib supplies the span and finite-generation predicates.",
+      "hypotheses": "The index sequences take natural values. The target embeds these values in the integers so that the integer span is defined.",
+      "nonvacuity": "The span contains full functions on the natural numbers, including the enumerating sequence. Finite generation is a substantive requirement.",
+      "quantifiers": "For each chosen parity and base, finite generation is a property of the entire span of all kernel subsequences.",
+      "scope_and_credit": "This is the regularity condition in Sobolewski and Ulas's Question 7.5. Trureturing separately gives a proof for base two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both zero and one are tested, and the lower bound includes base two.",
+      "clause": "parity-and-base-quantifiers",
+      "conclusion": "The target is the affirmative proposition asked by Question 7.5. It asserts that each increasing enumeration meets the finite-generation condition for some base.",
+      "definitions": "Naturals less than two encode the admissible parity values. A natural base at least two is equivalent to an integer base at least two.",
+      "dependencies": "Question 7.5 on page 16 supplies the claim. Section 2 supplies the base restriction, and page 17 reports evidence at base two.",
+      "hypotheses": "The recurrence and parity are fixed. The allowed classes and the standard lower bound on the base are the only restrictions.",
+      "nonvacuity": "The two classes are actual inhabited classes with infinitely many positions, and base two is in the allowed domain.",
+      "quantifiers": "The universal quantifier ranges over both parity classes. The existential base quantifier is inside it, so each class may have its own base.",
+      "scope_and_credit": "Bartosz Sobolewski and Maciej Ulas posed the question in 2022. Trureturing's fixed theorem gives the affirmative answer with the same base two for both classes.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "db29008bf9be9abe6f8db536399b2cbf2c625f2427e5141e243ca3b2445c8ee2",
+  "repository": "lean4human/L4H-20261210-233237-9569-SobolewskiUlasParityPositionsRegularity",
+  "reviewer_operation": "site-review-HHPdjj0KaDnwnl_JMmi_WEGnNMFQrm-HyAJv0RXZPuA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I checked the complete Question 7.5 in the 8 April 2022 arXiv version against Sections 1 to 3. The frozen statement fixes the same one-one recurrence, both nonnegative position sets, their increasing enumerations, and the same kernel and finite-generation test. It preserves an existential base for each parity and the affirmative direction. The following numerical observation, the adjacent question about residue values, and the later formal proof have separate roles.",
+  "source_digest": "ad88d9f8bff1e3c5cb401cdc9669f343e2c190ce9f9516e603848c5d2998d529",
+  "target_id": "proposition"
+}
