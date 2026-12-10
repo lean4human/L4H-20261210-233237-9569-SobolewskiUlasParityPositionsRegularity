@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-233237-9569-SobolewskiUlasParityPositionsRegularity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define the sequence $h$ on integer indices by\n\n$$\nh(n)=\n\\begin{cases}\n1 & n\\le 1,\\\\\nh\\bigl(n-h(n-1)\\bigr)+h(n-2) & n>1.\n\\end{cases}\n$$\n\nFor $n\\ge 0$ let $r(n)=h(n)\\bmod 2$. For each $i\\in\\{0,1\\}$, let $u_i(n)$ be the $n$-th element of $\\{m\\in\\mathbb Z_{\\ge 0}:r(m)=i\\}$ in increasing order, with the first element indexed by $0$.\n\nDoes each sequence $u_i$ have an integer base $k\\ge 2$ for which the $\\mathbb Z$-span of $K_k(u_i)$ is finitely generated?",
+          "title": "Regularity of parity positions in the Sobolewski–Ulas recurrence",
+          "value": "Determines whether the nonnegative occurrence positions of each parity in the nested recurrence form a regular sequence in an integer base."
+        },
+        "zh": {
+          "statement": "在整数下标上定义数列 $h$\n\n$$\nh(n)=\n\\begin{cases}\n1 & n\\le 1,\\\\\nh\\bigl(n-h(n-1)\\bigr)+h(n-2) & n>1.\n\\end{cases}\n$$\n\n对 $n\\ge 0$，令 $r(n)=h(n)\\bmod 2$。对每个 $i\\in\\{0,1\\}$，将集合 $\\{m\\in\\mathbb Z_{\\ge 0}:r(m)=i\\}$ 的元素按递增顺序排列，并从下标 $0$ 开始编号，记下标为 $n$ 的元素为 $u_i(n)$。\n\n对每条数列 $u_i$，是否存在整数基数 $k\\ge 2$，使得 $K_k(u_i)$ 的 $\\mathbb Z$-线性张成有限生成？",
+          "title": "Sobolewski–Ulas 递推数列中奇偶值出现位置的正则性",
+          "value": "判定这条嵌套递推数列中偶数值和奇数值各自出现的非负位置能否分别构成某个整数基数下的正则数列。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bartosz Sobolewski",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2204.04011v1, Section 7, Question 7.5, p. 16. See pp. 3, 4 and 8 for the recurrence, regularity and parity.",
+        "path": "README.md",
+        "prior_credit": "Bartosz Sobolewski and Maciej Ulas posed Question 7.5 in 2022. The cited Trureturing theorem supplies a Lean proof for both parity classes.",
+        "revision": "a8da426075088c35d0e02867e7a1d3d70559b61b",
+        "sha256": "ad88d9f8bff1e3c5cb401cdc9669f343e2c190ce9f9516e603848c5d2998d529"
+      },
+      "state": "preparing",
+      "target_digest": "b7e1c976e752ccccc95541e0f112390fa22cf0267dced526fc01a164bd57adbb"
+    }
+  }
 }
