@@ -24,6 +24,30 @@
           "value": "判定这条嵌套递推数列中偶数值和奇数值各自出现的非负位置能否分别构成某个整数基数下的正则数列。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero belongs to the parity-one occurrence set. Source values at negative recursive arguments agree with the value at zero. Exponent zero permits offset zero and contributes the original sequence.",
+        "correspondence": {
+          "conclusion": "For each of the two parity classes, an integer base of at least two exists for which the kernel span of the associated position sequence is finitely generated.",
+          "correspondence": "Lean uses natural position indices, zero-based increasing enumeration by Nat.nth, and integer coefficients by casting the natural sequence values. The minimum in the recurrence only ensures syntactic access to a smaller index.",
+          "definitions": "Sections 1 and 3 define the fixed recurrence and its parity. Section 2 defines the kernel by powers of a fixed base with all admissible offsets, and regularity by finite generation over the integers.",
+          "hypotheses": "The specialization has initial value one at every index at most one. Theorem 3.1 implies infinitely many occurrences of both parities. The Lean statement needs no extra assumption about the occurrence sets.",
+          "reviewer": "site-review-HHPdjj0KaDnwnl_JMmi_WEGnNMFQrm-HyAJv0RXZPuA",
+          "scope": "This is the entire Question 7.5 for the fixed one-one recurrence. The p. 17 observation about base two and the later complete formal proof are separately attributed.",
+          "source_statement": "The source is Bartosz Sobolewski and Maciej Ulas, arXiv version one, Question 7.5 on page 16. For both parity values, the source asks whether the increasing position sequence is regular in some base."
+        },
+        "dependencies": "The source uses Section 1, Section 2, Section 3, Theorem 3.1 and Question 7.5. The frozen target imports Mathlib. The post-source proof is credited to the pinned Trureturing result.",
+        "domains": "Position and enumeration indices are natural numbers, parity values are zero and one, and regularity is taken over integer-valued functions with integer scalars.",
+        "evidence": {
+          "audit_sha256": "f6ebc9c97faf31ea862bc8bced08ab21704e28d6339865dd3045c6e265113235",
+          "owner_pull_request": 1,
+          "proposal_sha256": "db29008bf9be9abe6f8db536399b2cbf2c625f2427e5141e243ca3b2445c8ee2"
+        },
+        "nonvacuity": "The odd-index identity gives two infinite arithmetic progressions of positions, one in each parity class, hence the enumeration represents an actual occurrence at every natural rank.",
+        "preparer": "site-publication-a8da426075088c35d0e02867e7a1d3d70559b61b",
+        "reviewer": "site-review-HHPdjj0KaDnwnl_JMmi_WEGnNMFQrm-HyAJv0RXZPuA",
+        "source_sha256": "ad88d9f8bff1e3c5cb401cdc9669f343e2c190ce9f9516e603848c5d2998d529",
+        "target_digest": "b7e1c976e752ccccc95541e0f112390fa22cf0267dced526fc01a164bd57adbb"
+      },
       "source": {
         "authors": [
           "Bartosz Sobolewski",
@@ -35,7 +59,7 @@
         "revision": "a8da426075088c35d0e02867e7a1d3d70559b61b",
         "sha256": "ad88d9f8bff1e3c5cb401cdc9669f343e2c190ce9f9516e603848c5d2998d529"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "b7e1c976e752ccccc95541e0f112390fa22cf0267dced526fc01a164bd57adbb"
     }
   }
